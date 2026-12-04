@@ -5,8 +5,9 @@ from pathlib import Path
 from src.retrieve.dense import search as dense_search
 from src.retrieve.hybrid import bm25_search, hybrid_search
 
-qs = json.loads(Path("eval/questions.json").read_text(encoding="utf-8"))
+from eval.loader import load_questions
 
+qs = load_questions()
 
 def is_gold(chunk, gold):
     return any(chunk["path"] == g["path"] and chunk["name"] == g["name"] for g in gold)

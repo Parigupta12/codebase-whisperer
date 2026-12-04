@@ -1,7 +1,9 @@
 import json
 from pathlib import Path
 
-qs = json.loads(Path("eval/questions.json").read_text(encoding="utf-8"))
+from eval.loader import load_questions
+
+qs = load_questions()
 chunks = json.loads(Path("data/chunks.json").read_text(encoding="utf-8"))
 have = {(c["path"], c["name"]) for c in chunks}
 

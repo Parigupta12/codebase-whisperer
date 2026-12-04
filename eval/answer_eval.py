@@ -5,7 +5,9 @@ from pathlib import Path
 from src.answer.answer import MODEL, answer_question
 from src.verify.verifier import verify_answer
 
-qs = json.loads(Path("eval/questions.json").read_text(encoding="utf-8"))
+from eval.loader import load_questions
+
+qs = load_questions()
 chunks = json.loads(Path("data/chunks.json").read_text(encoding="utf-8"))
 by_id = {c["id"]: c for c in chunks}
 

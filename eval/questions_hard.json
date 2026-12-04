@@ -1,0 +1,21 @@
+[
+ {"id":"h01","split":"dev","answerable":true,"question":"What happens when you serialize an object into a dictionary?","gold":[{"path":"src/marshmallow/schema.py","name":"Schema.dump"}]},
+ {"id":"h02","split":"dev","answerable":true,"question":"How do I turn an object into a JSON string?","gold":[{"path":"src/marshmallow/schema.py","name":"Schema.dumps"}]},
+ {"id":"h03","split":"dev","answerable":true,"question":"How can I build a schema class dynamically from a dictionary of fields?","gold":[{"path":"src/marshmallow/schema.py","name":"Schema.from_dict"}]},
+ {"id":"h04","split":"dev","answerable":true,"question":"Which hook lets me react when a field is attached to a schema?","gold":[{"path":"src/marshmallow/schema.py","name":"Schema.on_bind_field"}]},
+ {"id":"h05","split":"dev","answerable":true,"question":"How are errors handled after validation fails inside a schema?","gold":[{"path":"src/marshmallow/schema.py","name":"Schema.handle_error"}]},
+ {"id":"h06","split":"dev","answerable":true,"question":"How are a schema's declared fields set up when it is instantiated?","gold":[{"path":"src/marshmallow/schema.py","name":"Schema._init_fields"}]},
+ {"id":"h07","split":"dev","answerable":true,"question":"Which metaclass collects the declared fields of a schema?","gold":[{"path":"src/marshmallow/schema.py","name":"SchemaMeta"}]},
+ {"id":"h08","split":"dev","answerable":true,"question":"What does a field do when a value is missing during deserialization?","gold":[{"path":"src/marshmallow/fields.py","name":"Field._validate_missing"}]},
+ {"id":"h09","split":"test","answerable":true,"question":"How does a field convert raw input into a Python value?","gold":[{"path":"src/marshmallow/fields.py","name":"Field.deserialize"}]},
+ {"id":"h10","split":"test","answerable":true,"question":"How is the length of a value validated?","gold":[{"path":"src/marshmallow/validate.py","name":"Length"},{"path":"src/marshmallow/validate.py","name":"Length.__call__"}]},
+ {"id":"h11","split":"test","answerable":true,"question":"How does a value get checked against a list of allowed choices?","gold":[{"path":"src/marshmallow/validate.py","name":"OneOf"},{"path":"src/marshmallow/validate.py","name":"OneOf.__call__"}]},
+ {"id":"h12","split":"test","answerable":true,"question":"How is an email address validated?","gold":[{"path":"src/marshmallow/validate.py","name":"Email"},{"path":"src/marshmallow/validate.py","name":"Email.__call__"},{"path":"src/marshmallow/fields.py","name":"Email"}]},
+ {"id":"t01","split":"dev","answerable":false,"question":"How does Schema.validate cache its results between calls?","gold":[]},
+ {"id":"t02","split":"dev","answerable":false,"question":"Where does marshmallow implement asynchronous validation?","gold":[]},
+ {"id":"t03","split":"dev","answerable":false,"question":"What does the Schema.to_sql method do?","gold":[]},
+ {"id":"t04","split":"dev","answerable":false,"question":"How does marshmallow integrate with Django ORM models?","gold":[]},
+ {"id":"t05","split":"test","answerable":false,"question":"How does marshmallow log validation failures to a file?","gold":[]},
+ {"id":"t06","split":"test","answerable":false,"question":"Which function retries a failed validation automatically?","gold":[]},
+ {"id":"t07","split":"test","answerable":false,"question":"How does marshmallow export schemas to OpenAPI documents?","gold":[]}
+]
