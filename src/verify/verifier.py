@@ -1,3 +1,4 @@
+import re
 import sys
 from pathlib import Path
 
@@ -6,14 +7,30 @@ from src.answer.answer import answer_question
 REPO = "data/marshmallow"
 
 
-def norm(s):
-    return " ".join(s.split())
+def squash(s):
+    # remove ALL whitespace, so line breaks and indentation cannot cause a mismatch
+    return "".join(s.split())
 
 
 def parse_id(chunk_id):
     path, _, rng = chunk_id.rpartition(":")
     start, _, end = rng.partition("-")
     return path, int(start), int(end)
+
+
+def quote_found(quote, cited_squashed):
+    # a quote may use "..." to skip code; each piece must appear, in order
+    parts = [squash(p) for p in re.split(r"\.\.\.|…", quote)]
+    parts = [p for p in parts if p]
+    if sum(len(p) for p in parts) < 6:
+        return False
+    pos = 0
+    for p in parts:
+        i = cited_squashed.find(p, pos)
+        if i < 0:
+            return False
+        pos = i + len(p)
+    return True
 
 
 def verify_claim(claim, retrieved_ids, repo=REPO):
@@ -30,9 +47,8 @@ def verify_claim(claim, retrieved_ids, repo=REPO):
     lines = f.read_text(encoding="utf-8", errors="ignore").splitlines()
     if not (1 <= start <= end <= len(lines)):
         return "Unknown", "line range is invalid"
-    cited = norm("\n".join(lines[start - 1:end]))
-    quote = norm(claim["quote"])
-    if quote and quote in cited:
+    cited = squash("\n".join(lines[start - 1:end]))
+    if quote_found(claim["quote"], cited):
         return "Verified", "quote found in cited lines"
     return "Inferred", "citation is real but the quote was not found in it"
 

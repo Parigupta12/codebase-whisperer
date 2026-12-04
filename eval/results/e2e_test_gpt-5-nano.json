@@ -1,0 +1,323 @@
+[
+ {
+  "id": "q21",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2051,
+  "claims": [
+   {
+    "text": "from_timestamp loads a POSIX timestamp by converting to a UTC-aware datetime and then removing tzinfo to make it naive.",
+    "chunk_id": "src/marshmallow/utils.py:40-54",
+    "quote": "return dt.datetime.fromtimestamp(value, tz=dt.UTC).replace(tzinfo=None)"
+   }
+  ]
+ },
+ {
+  "id": "q22",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 1749,
+  "claims": [
+   {
+    "text": "The Function field's _serialize calls the stored serialize_func with the object to serialize.",
+    "chunk_id": "src/marshmallow/fields.py:2099-2100",
+    "quote": "return self.serialize_func(obj)"
+   }
+  ]
+ },
+ {
+  "id": "q23",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Inferred",
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2616,
+  "claims": [
+   {
+    "text": "The Enum class is defined as class Enum(Field[_EnumT]).",
+    "chunk_id": "src/marshmallow/fields.py:1919-1937",
+    "quote": "class Enum(Field[_EnumT]):"
+   },
+   {
+    "text": "In __init__, the Enum field stores the enum class and the by_value flag.",
+    "chunk_id": "src/marshmallow/fields.py:1938-1971",
+    "quote": "def __init__(\n        self.enum = enum\n        self.by_value = by_value"
+   },
+   {
+    "text": "When by_value is False, serialization is by name using a String field and builds choices_text from enum.__members__.",
+    "chunk_id": "src/marshmallow/fields.py:1938-1971",
+    "quote": "Serialization by name\n            if by_value is False:\n                self.field: Field = String()\n                self.choices_text = \", \".join(\n                    str(self.field._serialize(m, None, None)) for m in enum.__members__\n                )"
+   },
+   {
+    "text": "When by_value is True (or a Field/class provided), the field uses Raw or the resolved field for value-based (de)serialization.",
+    "chunk_id": "src/marshmallow/fields.py:1938-1971",
+    "quote": "else:\n            if by_value is True:\n                self.field = Raw()\n            else:\n                try:\n                    self.field = _resolve_field_instance(by_value)"
+   },
+   {
+    "text": "During deserialization, if by_value is set, it converts the underlying value to the enum; otherwise it looks up by name.",
+    "chunk_id": "src/marshmallow/fields.py:1984-1997",
+    "quote": "if self.by_value:\n            try:\n                return self.enum(val)\n            except ValueError as error:\n                raise self.make_error(\"unknown\", choices=self.choices_text) from error\n        try:\n            ret = self.enum[val]"
+   },
+   {
+    "text": "During serialization, it outputs either the value or the name, delegating to the underlying field.",
+    "chunk_id": "src/marshmallow/fields.py:1973-1982",
+    "quote": "def _serialize(\n        self, value: _EnumT | None, attr: str | None, obj: typing.Any, **kwargs\n    ) -> typing.Any | None:\n        if value is None:\n            return None\n        if self.by_value:\n            val = value.value\n        else:\n            val = value.name\n        return self.field._serialize(val, attr, obj, **kwargs)"
+   }
+  ]
+ },
+ {
+  "id": "q24",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Inferred",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2796,
+  "claims": [
+   {
+    "text": "The Decimal field class is defined as class Decimal(Number[decimal.Decimal]).",
+    "chunk_id": "src/marshmallow/fields.py:1061-1102",
+    "quote": "class Decimal(Number[decimal.Decimal]):"
+   },
+   {
+    "text": "It sets num_type to decimal.Decimal.",
+    "chunk_id": "src/marshmallow/fields.py:1103-1117",
+    "quote": "num_type = decimal.Decimal"
+   },
+   {
+    "text": "Its __init__ signature includes places, rounding, allow_nan, as_string, and **kwargs.",
+    "chunk_id": "src/marshmallow/fields.py:1103-1117",
+    "quote": "places: int | None = None,"
+   },
+   {
+    "text": "It implements _to_string to format the value using fixed-point representation.",
+    "chunk_id": "src/marshmallow/fields.py:1140-1141",
+    "quote": "def _to_string(self, value: decimal.Decimal) -> str:"
+   }
+  ]
+ },
+ {
+  "id": "q25",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2197,
+  "claims": [
+   {
+    "text": "The Schema.get_attribute delegates to get_value to retrieve the value.",
+    "chunk_id": "src/marshmallow/schema.py:500-506",
+    "quote": "return get_value(obj, attr, default)"
+   },
+   {
+    "text": "get_value handles dotted keys by splitting on '.' and iteratively accessing each part.",
+    "chunk_id": "src/marshmallow/utils.py:97-113",
+    "quote": "if \".\" in key:\n        for k in key.split(\".\"):\n            obj = _get_value_for_key(obj, k, default)"
+   },
+   {
+    "text": "get_value returns the final retrieved value after processing the key(s).",
+    "chunk_id": "src/marshmallow/utils.py:97-113",
+    "quote": "return obj"
+   }
+  ]
+ },
+ {
+  "id": "u06",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 778,
+  "claims": []
+ },
+ {
+  "id": "u07",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 791,
+  "claims": []
+ },
+ {
+  "id": "u08",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 1016,
+  "claims": []
+ },
+ {
+  "id": "h09",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2426,
+  "claims": [
+   {
+    "text": "The field's deserialize method first validates required fields, then deserializes and validates.",
+    "chunk_id": "src/marshmallow/fields.py:350-387",
+    "quote": "# Validate required fields, deserialize, then validate"
+   },
+   {
+    "text": "It calls _deserialize to perform the conversion to a Python value.",
+    "chunk_id": "src/marshmallow/fields.py:350-387",
+    "quote": "output = self._deserialize(value, attr, data, **kwargs)"
+   },
+   {
+    "text": "The method applies pre_load functions before deserialization.",
+    "chunk_id": "src/marshmallow/fields.py:350-387",
+    "quote": "for func in self.pre_load:"
+   }
+  ]
+ },
+ {
+  "id": "h10",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 1939,
+  "claims": [
+   {
+    "text": "Length.__call__ computes the length with len(value).",
+    "chunk_id": "src/marshmallow/validate.py:430-446",
+    "quote": "length = len(value)"
+   },
+   {
+    "text": "If an exact length is provided via equal, it raises ValidationError when length differs and returns the value otherwise.",
+    "chunk_id": "src/marshmallow/validate.py:430-446",
+    "quote": "if self.equal is not None:\n            if length != self.equal:\n                raise ValidationError(self._format_error(value, self.message_equal))\n            return value"
+   },
+   {
+    "text": "If a minimum is set and the length is smaller, it raises a ValidationError with the appropriate message.",
+    "chunk_id": "src/marshmallow/validate.py:430-446",
+    "quote": "if self.min is not None and length < self.min:\n            message = self.message_min if self.max is None else self.message_all\n            raise ValidationError(self._format_error(value, message))"
+   },
+   {
+    "text": "If a maximum is set and the length is larger, it raises a ValidationError with the appropriate message.",
+    "chunk_id": "src/marshmallow/validate.py:430-446",
+    "quote": "if self.max is not None and length > self.max:\n            message = self.message_max if self.min is None else self.message_all\n            raise ValidationError(self._format_error(value, message))"
+   }
+  ]
+ },
+ {
+  "id": "h11",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 1598,
+  "claims": [
+   {
+    "text": "The value is checked by membership test \"if value not in self.choices\" inside OneOf.__call__.",
+    "chunk_id": "src/marshmallow/validate.py:621-628",
+    "quote": "if value not in self.choices:"
+   }
+  ]
+ },
+ {
+  "id": "h12",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2186,
+  "claims": [
+   {
+    "text": "Email validation enforces the presence of a value and an at-sign.",
+    "chunk_id": "src/marshmallow/validate.py:285-300",
+    "quote": "if not value or \"@\" not in value:"
+   },
+   {
+    "text": "It uses a user-part and domain-part split to validate the address format.",
+    "chunk_id": "src/marshmallow/validate.py:285-300",
+    "quote": "user_part, domain_part = value.rsplit(\"@\", 1)"
+   },
+   {
+    "text": "A whitelist includes localhost as an allowed domain.",
+    "chunk_id": "src/marshmallow/validate.py:247-278",
+    "quote": "DOMAIN_WHITELIST = (\"localhost\",)"
+   },
+   {
+    "text": "The validation returns the original value if all checks pass.",
+    "chunk_id": "src/marshmallow/validate.py:285-300",
+    "quote": "return value"
+   },
+   {
+    "text": "The default error message for invalid emails is 'Not a valid email address.'.",
+    "chunk_id": "src/marshmallow/validate.py:247-278",
+    "quote": "default_message = \"Not a valid email address.\""
+   }
+  ]
+ },
+ {
+  "id": "t05",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 1329,
+  "claims": []
+ },
+ {
+  "id": "t06",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 1453,
+  "claims": []
+ },
+ {
+  "id": "t07",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 1754,
+  "claims": []
+ }
+]
