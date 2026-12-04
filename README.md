@@ -1,6 +1,6 @@
 # Codebase Whisperer
 
-**Team Null&Void** (Aman Raj, Parikh Gupta) · HackIndia AgentVerse '26 (Supported by OpenAI) · Problem statement PS-04: The Codebase Whisperer
+**Team Null&Void** (Aman Raj, Pari Gupta) · HackIndia AgentVerse '26 (Supported by OpenAI) · Problem statement PS-04: The Codebase Whisperer
 
 **Hosted demo:** https://codebase-whisperer-5kyr.onrender.com
 (The free host sleeps when idle, so the first load can take about a minute. The demo's API credits expire on Dec 23, 2026; after that the page loads but answers are unavailable.)
