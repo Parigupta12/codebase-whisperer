@@ -9,7 +9,7 @@ from openai import OpenAI
 from src.index.embed import embed_texts
 
 load_dotenv()
-_client = OpenAI()
+_client = OpenAI(timeout=30.0, max_retries=4)
 _chunks = json.loads(Path("data/chunks.json").read_text(encoding="utf-8"))
 _vecs = np.load("data/embeddings.npy")
 _vecs = _vecs / np.linalg.norm(_vecs, axis=1, keepdims=True)
