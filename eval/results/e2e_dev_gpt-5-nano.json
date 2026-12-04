@@ -1,0 +1,549 @@
+[
+ {
+  "id": "q01",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2724,
+  "claims": [
+   {
+    "text": "Schema.validate executes the load by calling _do_load on the provided data with the specified many and partial flags, and postprocess set to False.",
+    "chunk_id": "src/marshmallow/schema.py:815-838",
+    "quote": "self._do_load(data, many=many, partial=partial, postprocess=False)"
+   },
+   {
+    "text": "If a ValidationError is raised during loading, validate returns the error messages cast to a dict[str, list[str]].",
+    "chunk_id": "src/marshmallow/schema.py:815-838",
+    "quote": "except ValidationError as exc:\n            return typing.cast(\"dict[str, list[str]]\", exc.messages)"
+   },
+   {
+    "text": "If no ValidationError occurs, validate returns an empty dictionary, indicating no validation errors were found.",
+    "chunk_id": "src/marshmallow/schema.py:815-838",
+    "quote": "return {}"
+   }
+  ]
+ },
+ {
+  "id": "q02",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2321,
+  "claims": [
+   {
+    "text": "The pre_load decorator registers a method to invoke before deserializing an object.",
+    "chunk_id": "src/marshmallow/decorators.py:175-193",
+    "quote": "Register a method to invoke before deserializing an object. The method"
+   }
+  ]
+ },
+ {
+  "id": "q03",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 3032,
+  "claims": [
+   {
+    "text": "post_load registers a method to invoke after deserializing an object.",
+    "chunk_id": "src/marshmallow/decorators.py:196-218",
+    "quote": "Register a method to invoke after deserializing an object. The method"
+   }
+  ]
+ },
+ {
+  "id": "q04",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2525,
+  "claims": [
+   {
+    "text": "pre_dump registers a method to invoke before serializing an object.",
+    "chunk_id": "src/marshmallow/decorators.py:133-149",
+    "quote": "Register a method to invoke before serializing an object. The method receives the object to be serialized and returns the processed object."
+   }
+  ]
+ },
+ {
+  "id": "q05",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2522,
+  "claims": [
+   {
+    "text": "The post_dump decorator registers a method to invoke after serializing an object.",
+    "chunk_id": "src/marshmallow/decorators.py:152-172",
+    "quote": "Register a method to invoke after serializing an object."
+   }
+  ]
+ },
+ {
+  "id": "q06",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 3210,
+  "claims": [
+   {
+    "text": "Define a method on your Schema subclass and decorate it with validates_schema to add a schema-level validator.",
+    "chunk_id": "src/marshmallow/decorators.py:97-130",
+    "quote": "Register a schema-level validator."
+   },
+   {
+    "text": "The schema-level validator method typically accepts the whole data object as its first parameter, e.g., def validate_schema(self, data, **kwargs):",
+    "chunk_id": "tests/test_decorators.py:525-555",
+    "quote": "def validate_schema(self, data, **kwargs):"
+   },
+   {
+    "text": "If you want to validate the raw input collection (instead of the unmarshaled object), use @validates_schema(pass_collection=True).",
+    "chunk_id": "tests/test_decorators.py:488-523",
+    "quote": "@validates_schema(pass_collection=True)"
+   }
+  ]
+ },
+ {
+  "id": "q07",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 1451,
+  "claims": [
+   {
+    "text": "ValidationError is defined in src/marshmallow/exceptions.py.",
+    "chunk_id": "src/marshmallow/exceptions.py:15-26",
+    "quote": "class ValidationError(MarshmallowError):"
+   }
+  ]
+ },
+ {
+  "id": "q08",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": false,
+  "tokens": 2026,
+  "claims": [
+   {
+    "text": "If the field_name equals SCHEMA and messages is a dict, the code returns the messages dict.",
+    "chunk_id": "src/marshmallow/exceptions.py:44-47",
+    "quote": "if self.field_name == SCHEMA and isinstance(self.messages, dict):"
+   },
+   {
+    "text": "Otherwise, normalized_messages wraps the messages in a dict using the field name as the key.",
+    "chunk_id": "src/marshmallow/exceptions.py:44-47",
+    "quote": "return {self.field_name: self.messages}"
+   }
+  ]
+ },
+ {
+  "id": "q09",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2665,
+  "claims": [
+   {
+    "text": "Nested fields are serialized by obtaining the nested schema and dumping the nested object with that schema, using many from either the nested schema or the field, and returning None if the value is None.",
+    "chunk_id": "src/marshmallow/fields.py:611-618",
+    "quote": "schema = self.schema"
+   }
+  ]
+ },
+ {
+  "id": "q10",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2358,
+  "claims": [
+   {
+    "text": "The Pluck._serialize first calls the superclass _serialize and stores the result in ret.",
+    "chunk_id": "src/marshmallow/fields.py:705-711",
+    "quote": "        ret = super()._serialize(nested_obj, attr, obj, **kwargs)"
+   },
+   {
+    "text": "If ret is None, the method returns None.",
+    "chunk_id": "src/marshmallow/fields.py:705-711",
+    "quote": "        if ret is None:"
+   },
+   {
+    "text": "If many is true, it returns a list of the plucked values using utils.pluck.",
+    "chunk_id": "src/marshmallow/fields.py:705-711",
+    "quote": "            return utils.pluck(ret, key=self._field_data_key)"
+   },
+   {
+    "text": "Otherwise, it returns the value at the field_data_key from ret.",
+    "chunk_id": "src/marshmallow/fields.py:705-711",
+    "quote": "        return ret[self._field_data_key]"
+   }
+  ]
+ },
+ {
+  "id": "q11",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 1683,
+  "claims": [
+   {
+    "text": "The List field serializes by applying the inner field's _serialize to each element and returns the resulting list, unless the input value is None.",
+    "chunk_id": "src/marshmallow/fields.py:765-768",
+    "quote": "return [self.inner._serialize(each, attr, obj, **kwargs) for each in value]"
+   }
+  ]
+ },
+ {
+  "id": "q12",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Inferred",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2474,
+  "claims": [
+   {
+    "text": "During loading, Schema._invoke_field_validators iterates over field validators registered under VALIDATES and builds a callable for each.",
+    "chunk_id": "src/marshmallow/schema.py:1124-1172",
+    "quote": "for attr_name, _, validator_kwargs in self._hooks[VALIDATES]:"
+   },
+   {
+    "text": "For each field, a partial function do_validate is created with the field's data key and the actual validator.",
+    "chunk_id": "src/marshmallow/schema.py:1124-1172",
+    "quote": "do_validate = functools.partial(validator, data_key=data_key)"
+   },
+   {
+    "text": "The validator is invoked by calling self._call_and_store with getter_func set to do_validate and the field's value from data.",
+    "chunk_id": "src/marshmallow/schema.py:1124-1172",
+    "quote": "validated_value = self._call_and_store(    getter_func=do_validate,    data=value,    field_name=data_key,    error_store=error_store,    index=(idx if self.opts.index_errors else None),)"
+   },
+   {
+    "text": "If the validator indicates a missing value, the code removes the field from the item or data being validated.",
+    "chunk_id": "src/marshmallow/schema.py:1124-1172",
+    "quote": "if validated_value is missing:\n                                item.pop(field_name, None)"
+   }
+  ]
+ },
+ {
+  "id": "q13",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified",
+   "Inferred"
+  ],
+  "gold_cited": true,
+  "tokens": 2596,
+  "claims": [
+   {
+    "text": "Schema._invoke_schema_validators loops over the schema validation hooks for VALIDATES_SCHEMA.",
+    "chunk_id": "src/marshmallow/schema.py:1174-1219",
+    "quote": "for attr_name, hook_many, validator_kwargs in self._hooks[VALIDATES_SCHEMA]:"
+   },
+   {
+    "text": "It reads pass_original from validator_kwargs and passes it to the validator invocation.",
+    "chunk_id": "src/marshmallow/schema.py:1174-1219",
+    "quote": "pass_original = validator_kwargs.get(\"pass_original\", False)"
+   },
+   {
+    "text": "If many is True and pass_collection is False, it validates each item by iterating over data and original_data and calling _run_validator per item.",
+    "chunk_id": "src/marshmallow/schema.py:1174-1219",
+    "quote": "for idx, (item, orig) in enumerate( zip(data, original_data, strict=True) ):"
+   },
+   {
+    "text": "If not in that case, it calls _run_validator once with the whole data and original_data.",
+    "chunk_id": "src/marshmallow/schema.py:1174-1219",
+    "quote": "self._run_validator( validator, data, original_data=original_data, error_store=error_store, many=many, ..."
+   }
+  ]
+ },
+ {
+  "id": "q14",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 3035,
+  "claims": [
+   {
+    "text": "Schema.loads uses the configured render_module to deserialize the JSON string into Python data.",
+    "chunk_id": "src/marshmallow/schema.py:738-771",
+    "quote": "data = self.opts.render_module.loads(s, **kwargs)"
+   },
+   {
+    "text": "Then it delegates to load with the deserialized data, passing through many, partial, and unknown settings.",
+    "chunk_id": "src/marshmallow/schema.py:738-771",
+    "quote": "return self.load(data, many=many, partial=partial, unknown=unknown)"
+   }
+  ]
+ },
+ {
+  "id": "q15",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2710,
+  "claims": [
+   {
+    "text": "Schema.load deserializes a data structure to an object defined by this Schema's fields.",
+    "chunk_id": "src/marshmallow/schema.py:707-736",
+    "quote": "Deserialize a data structure to an object defined by this Schema's fields."
+   },
+   {
+    "text": "It returns the deserialized data by delegating to _do_load with postprocess=True.",
+    "chunk_id": "src/marshmallow/schema.py:707-736",
+    "quote": "        return self._do_load("
+   }
+  ]
+ },
+ {
+  "id": "q16",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2371,
+  "claims": [
+   {
+    "text": "The Range validator checks the lower bound by evaluating value against min with inclusive logic.",
+    "chunk_id": "src/marshmallow/validate.py:364-377",
+    "quote": "value < self.min if self.min_inclusive else value <= self.min"
+   },
+   {
+    "text": "If the lower bound is violated, it selects the appropriate error message with message_min or message_all.",
+    "chunk_id": "src/marshmallow/validate.py:364-377",
+    "quote": "message = self.message_min if self.max is None else self.message_all"
+   },
+   {
+    "text": "It also checks the upper bound by comparing value to max using inclusive logic.",
+    "chunk_id": "src/marshmallow/validate.py:364-377",
+    "quote": "value > self.max if self.max_inclusive else value >= self.max"
+   },
+   {
+    "text": "If a bound is violated, it raises a ValidationError with the formatted message and then returns the value if valid.",
+    "chunk_id": "src/marshmallow/validate.py:364-377",
+    "quote": "raise ValidationError(self._format_error(value, message))"
+   },
+   {
+    "text": "When the value passes both bounds, the value is returned unchanged.",
+    "chunk_id": "src/marshmallow/validate.py:364-377",
+    "quote": "return value"
+   }
+  ]
+ },
+ {
+  "id": "q17",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 2338,
+  "claims": [
+   {
+    "text": "The URL.__call__ formats the error message using self._format_error(value).",
+    "chunk_id": "src/marshmallow/validate.py:218-244",
+    "quote": "message = self._format_error(value)"
+   },
+   {
+    "text": "If the value is empty, it raises a ValidationError with the formatted message.",
+    "chunk_id": "src/marshmallow/validate.py:218-244",
+    "quote": "if not value:"
+   },
+   {
+    "text": "If a scheme is present, it extracts and lowercases it by splitting on the scheme delimiter.",
+    "chunk_id": "src/marshmallow/validate.py:218-244",
+    "quote": "scheme = value.split(\"://\", maxsplit=1)[0].lower()"
+   },
+   {
+    "text": "It builds a regex validator by calling self._regex with the relative, absolute, and require_tld options.",
+    "chunk_id": "src/marshmallow/validate.py:218-244",
+    "quote": "regex = self._regex(            relative=self.relative, absolute=self.absolute, require_tld=self.require_tld        )"
+   },
+   {
+    "text": "It validates the value by applying the regex and raises ValidationError if nothing matches.",
+    "chunk_id": "src/marshmallow/validate.py:218-244",
+    "quote": "if not matched:\n            raise ValidationError(message)"
+   }
+  ]
+ },
+ {
+  "id": "q18",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 1219,
+  "claims": [
+   {
+    "text": "The __call__ method tests the value with self.regex.match(value) and raises ValidationError if it is None.",
+    "chunk_id": "src/marshmallow/validate.py:517-521",
+    "quote": "if self.regex.match(value) is None:"
+   },
+   {
+    "text": "If the check passes, it returns the value.",
+    "chunk_id": "src/marshmallow/validate.py:517-521",
+    "quote": "return value"
+   }
+  ]
+ },
+ {
+  "id": "q19",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 1072,
+  "claims": [
+   {
+    "text": "The base class for validators is Validator, which inherits from ABC.",
+    "chunk_id": "src/marshmallow/validate.py:19-28",
+    "quote": "class Validator(ABC):"
+   }
+  ]
+ },
+ {
+  "id": "q20",
+  "answerable": true,
+  "abstained": false,
+  "labels": [
+   "Verified",
+   "Inferred",
+   "Verified"
+  ],
+  "gold_cited": true,
+  "tokens": 3505,
+  "claims": [
+   {
+    "text": "If a validator raises a ValidationError, Schema._run_validator catches it.",
+    "chunk_id": "src/marshmallow/schema.py:773-813",
+    "quote": "except ValidationError as err:"
+   },
+   {
+    "text": "The data_key used for storing errors is computed from the field's data_key or the field name.",
+    "chunk_id": "src/marshmallow/schema.py:773-813",
+    "quote": "data_key = field_obj.data_key if field_obj.data_key is not None else field_name"
+   },
+   {
+    "text": "The errors are stored in the error_store using error_store.store_error(err.messages, data_key, index=index).",
+    "chunk_id": "src/marshmallow/schema.py:773-813",
+    "quote": "error_store.store_error(err.messages, data_key, index=index)"
+   }
+  ]
+ },
+ {
+  "id": "u01",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 791,
+  "claims": []
+ },
+ {
+  "id": "u02",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 1482,
+  "claims": []
+ },
+ {
+  "id": "u03",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 787,
+  "claims": []
+ },
+ {
+  "id": "u04",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 770,
+  "claims": []
+ },
+ {
+  "id": "u05",
+  "answerable": false,
+  "abstained": true,
+  "labels": [],
+  "gold_cited": null,
+  "tokens": 1878,
+  "claims": []
+ }
+]

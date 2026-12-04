@@ -5,11 +5,20 @@ from rank_bm25 import BM25Okapi
 
 from src.retrieve.dense import search as dense_search, _chunks
 
+STOP = {
+    "a", "an", "the", "is", "are", "was", "were", "be", "do", "does", "did",
+    "what", "how", "where", "which", "who", "why", "when", "of", "in", "on",
+    "to", "for", "from", "by", "with", "and", "or", "it", "its", "this",
+    "that", "can", "i", "my", "me", "we", "you", "your", "as", "at", "if",
+    "not", "self",
+}
+
 
 def tokenize(text):
     # split camelCase so "ValidationError" becomes "validation error"
     text = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", text)
-    return [t.lower() for t in re.findall(r"[A-Za-z0-9]+", text)]
+    tokens = [t.lower() for t in re.findall(r"[A-Za-z0-9]+", text)]
+    return [t for t in tokens if t not in STOP]
 
 
 _bm25 = BM25Okapi([tokenize(f"{c['path']} {c['name']} {c['text']}") for c in _chunks])
