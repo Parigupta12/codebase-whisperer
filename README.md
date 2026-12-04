@@ -83,6 +83,7 @@ python -m tests.test_verifier
 - The first verifier compared quotes with whitespace collapsed to single spaces and marked some real quotes Inferred, because the model changed spacing around brackets. We made the comparison ignore all whitespace and allow `...` gaps. Invented tokens are still rejected (see `tests/test_verifier.py`).
 - Model output varies slightly between runs, so small differences between runs are noise.
 - Remaining non-Verified claims come from the model's formatting, not invented code: it sometimes cites a line range without a file path (the verifier refuses an ambiguous citation), writes a literal `\n` inside a quote, or changes a word in a quote. Resolving a bare line range to the unique retrieved chunk, and treating `\n` escapes as line breaks, are the obvious next fixes.
+- The model occasionally cited a chunk with only a line range and no file path. After the evaluation runs reported above, we added a repair step that maps such a citation to the single retrieved chunk with that exact range (the quote must still be found in the file). The numbers above were measured before this change.
 
 ## Limitations
 

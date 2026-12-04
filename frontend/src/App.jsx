@@ -1,122 +1,104 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+const API = import.meta.env.DEV ? "http://localhost:8000" : "";
+const ICONS = { Verified: "✅", Inferred: "🟡", Unknown: "❌" };
+
+export default function App() {
+  const [question, setQuestion] = useState("");
+  const [result, setResult] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function ask(e) {
+    e.preventDefault();
+    if (!question.trim()) return;
+    setLoading(true);
+    setError("");
+    setResult(null);
+    try {
+      const res = await fetch(`${API}/ask`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(
+          typeof body.detail === "string" ? body.detail : `Server returned ${res.status}`
+        );
+      }
+      setResult(await res.json());
+    } catch (err) {
+      setError(
+        err.message === "Failed to fetch"
+          ? "Cannot reach the server. Is the backend running?"
+          : err.message
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="page">
+      <h1>Codebase Whisperer</h1>
+      <div className="sub">
+        Ask about the marshmallow repository. Every claim is checked against the real code.
+      </div>
 
-      <div className="ticks"></div>
+      <form className="row" onSubmit={ask}>
+        <input
+          value={question}
+          onChange={(e) => setQuestion(e.target.value)}
+          placeholder="How does Schema.validate work?"
+        />
+        <button disabled={loading}>{loading ? "Thinking..." : "Ask"}</button>
+      </form>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      {error && <div className="error">{error}</div>}
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {result && (
+        <>
+          {result.unknown && (
+            <div className="banner">
+              <b>Unknown.</b> The retrieved code does not contain an answer, so I will not guess.
+            </div>
+          )}
+
+          {result.claims.map((c, i) => (
+            <div key={i} className={`card ${c.label}`}>
+              <span className="badge">
+                {ICONS[c.label]} {c.label}
+              </span>
+              {c.text}
+              <div className="cite">
+                {c.chunk_id} ({c.reason})
+              </div>
+              {c.code && (
+                <details>
+                  <summary>Show cited code</summary>
+                  <pre>{c.code}</pre>
+                </details>
+              )}
+            </div>
+          ))}
+
+          <details className="meta">
+            <summary>Retrieved chunks (what the model was allowed to see)</summary>
+            <ul>
+              {result.retrieved.map((r) => (
+                <li key={r.id}>
+                  {r.score} {r.id} ({r.kind} {r.name})
+                </li>
+              ))}
+            </ul>
+          </details>
+          <div className="meta">
+            Tokens: {result.tokens.input} in, {result.tokens.output} out
+          </div>
+        </>
+      )}
+    </div>
+  );
 }
-
-export default App
