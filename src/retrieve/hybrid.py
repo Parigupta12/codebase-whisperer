@@ -21,6 +21,13 @@ def bm25_search(query, k=50):
     return [_chunks[i] for i in top]
 
 
+def path_weight(path):
+    # tests, docs and examples stay searchable but count half
+    if path.startswith(("tests/", "docs/", "examples/", "performance/")):
+        return 0.5
+    return 1.0
+
+
 def hybrid_search(query, k=5, pool=50, rrf_k=60):
     dense = [c for _, c in dense_search(query, pool)]
     sparse = bm25_search(query, pool)
@@ -28,7 +35,8 @@ def hybrid_search(query, k=5, pool=50, rrf_k=60):
     for ranking in (dense, sparse):
         for rank, c in enumerate(ranking, 1):
             fused.setdefault(c["id"], [0.0, c])[0] += 1 / (rrf_k + rank)
-    return sorted(fused.values(), key=lambda x: -x[0])[:k]
+    best = sorted(fused.values(), key=lambda x: -x[0] * path_weight(x[1]["path"]))
+    return [(s * path_weight(c["path"]), c) for s, c in best[:k]]
 
 
 if __name__ == "__main__":
