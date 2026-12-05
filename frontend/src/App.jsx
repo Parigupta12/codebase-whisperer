@@ -1,104 +1,138 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { askQuestion } from "./api";
+import RepoPanel from "./components/RepoPanel";
+import AnswerView from "./components/AnswerView";
 import "./App.css";
 
-const API = import.meta.env.DEV ? "http://localhost:8000" : "";
-const ICONS = { Verified: "✅", Inferred: "🟡", Unknown: "❌" };
+const EXAMPLES = [
+  { q: "How does Schema.validate work?", tag: "function" },
+  { q: "How do I turn an object into a JSON string?", tag: "plain language" },
+  { q: "What does the pre_load decorator do?", tag: "decorator" },
+  { q: "What does the Schema.to_sql method do?", tag: "should say Unknown" },
+];
+
+function Skeleton() {
+  return (
+    <div className="skeleton-wrap">
+      <div className="skeleton" />
+      <div className="skeleton short" />
+    </div>
+  );
+}
 
 export default function App() {
   const [question, setQuestion] = useState("");
-  const [result, setResult] = useState(null);
+  const [turns, setTurns] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
-
-  async function ask(e) {
-    e.preventDefault();
-    if (!question.trim()) return;
-    setLoading(true);
-    setError("");
-    setResult(null);
+  const [dark, setDark] = useState(() => {
     try {
-      const res = await fetch(`${API}/ask`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(
-          typeof body.detail === "string" ? body.detail : `Server returned ${res.status}`
-        );
-      }
-      setResult(await res.json());
+      const saved = localStorage.getItem("theme");
+      if (saved) return saved === "dark";
+    } catch {
+      /* storage not available */
+    }
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+  const endRef = useRef(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch {
+      /* storage not available */
+    }
+  }, [dark]);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+  }, [turns]);
+
+  async function ask(q) {
+    const text = (q ?? question).trim();
+    if (text.length < 3 || loading) return;
+    setLoading(true);
+    setQuestion("");
+    const id = Date.now();
+    setTurns((t) => [...t, { id, question: text, pending: true }]);
+    try {
+      const result = await askQuestion(text);
+      setTurns((t) => t.map((x) => (x.id === id ? { ...x, pending: false, result } : x)));
     } catch (err) {
-      setError(
+      const msg =
         err.message === "Failed to fetch"
           ? "Cannot reach the server. Is the backend running?"
-          : err.message
-      );
+          : err.message;
+      setTurns((t) => t.map((x) => (x.id === id ? { ...x, pending: false, error: msg } : x)));
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="page">
-      <h1>Codebase Whisperer</h1>
-      <div className="sub">
-        Ask about the marshmallow repository. Every claim is checked against the real code.
-      </div>
+    <div className="app">
+      <header className="topbar">
+        <div className="brand">
+          <span className="brand-mark">⌘</span>
+          Codebase Whisperer
+          <span className="tagline">answers you can verify</span>
+        </div>
+        <button className="btn" onClick={() => setDark((d) => !d)}>
+          {dark ? "Light mode" : "Dark mode"}
+        </button>
+      </header>
 
-      <form className="row" onSubmit={ask}>
-        <input
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-          placeholder="How does Schema.validate work?"
-        />
-        <button disabled={loading}>{loading ? "Thinking..." : "Ask"}</button>
-      </form>
+      <div className="layout">
+        <RepoPanel />
 
-      {error && <div className="error">{error}</div>}
-
-      {result && (
-        <>
-          {result.unknown && (
-            <div className="banner">
-              <b>Unknown.</b> The retrieved code does not contain an answer, so I will not guess.
-            </div>
+        <main className="main">
+          {turns.length === 0 && (
+            <section className="hero">
+              <h1>Ask anything about the code.</h1>
+              <p className="muted">
+                Every claim cites a file, a line range and an exact quote, and a verifier checks
+                it against the real source. If the code doesn't say, you get "Unknown".
+              </p>
+              <div className="chips">
+                {EXAMPLES.map((e) => (
+                  <button key={e.q} className="chip" onClick={() => ask(e.q)}>
+                    {e.q}
+                    <span className="chip-tag">{e.tag}</span>
+                  </button>
+                ))}
+              </div>
+            </section>
           )}
 
-          {result.claims.map((c, i) => (
-            <div key={i} className={`card ${c.label}`}>
-              <span className="badge">
-                {ICONS[c.label]} {c.label}
-              </span>
-              {c.text}
-              <div className="cite">
-                {c.chunk_id} ({c.reason})
-              </div>
-              {c.code && (
-                <details>
-                  <summary>Show cited code</summary>
-                  <pre>{c.code}</pre>
-                </details>
-              )}
-            </div>
+          {turns.map((t) => (
+            <section key={t.id} className="turn">
+              <div className="turn-q">{t.question}</div>
+              {t.pending && <Skeleton />}
+              {t.error && <div className="notice error">{t.error}</div>}
+              {t.result && <AnswerView result={t.result} />}
+            </section>
           ))}
+          <div ref={endRef} />
 
-          <details className="meta">
-            <summary>Retrieved chunks (what the model was allowed to see)</summary>
-            <ul>
-              {result.retrieved.map((r) => (
-                <li key={r.id}>
-                  {r.score} {r.id} ({r.kind} {r.name})
-                </li>
-              ))}
-            </ul>
-          </details>
-          <div className="meta">
-            Tokens: {result.tokens.input} in, {result.tokens.output} out
-          </div>
-        </>
-      )}
+          <form
+            className="composer"
+            onSubmit={(e) => {
+              e.preventDefault();
+              ask();
+            }}
+          >
+            <input
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="Ask about the marshmallow repository..."
+              maxLength={300}
+            />
+            <button className="btn primary" disabled={loading || question.trim().length < 3}>
+              {loading ? "Thinking..." : "Ask"}
+            </button>
+          </form>
+        </main>
+      </div>
     </div>
   );
 }
